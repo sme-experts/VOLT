@@ -22,7 +22,7 @@ const choices = $('#choices');
 for (const [name,photo,note] of studies) {
   const button = document.createElement('button');
   const image = document.createElement('img');
-  image.src = 'assets/study-'+photo+'.webp';
+  image.src = './study-'+photo+'.webp';
   image.alt = '';
   button.append(image,document.createTextNode(name));
   button.setAttribute('aria-pressed',String(!choices.children.length));
@@ -32,7 +32,7 @@ for (const [name,photo,note] of studies) {
     for (const entry of choices.children) entry.setAttribute('aria-pressed',String(entry===button));
     $('#note').textContent = name+' — '+note;
     const [asset,alt,description] = flavourImages[photo];
-    Object.assign($('#flavourPhoto'),{src:'assets/'+asset+'.webp',alt});
+    Object.assign($('#flavourPhoto'),{src:'./'+asset+'.webp',alt});
     $('#flavourTitle').textContent = name+'.';
     $('#tastingNotes').textContent = description;
     flavourDialog.showModal();
@@ -50,7 +50,7 @@ for (const card of document.querySelectorAll('.format')) card.onclick = () => {
   const [name,photo,alt,copy] = products[card.dataset.format];
   $('#detailTitle').textContent=name;
   $('#detailText').textContent=copy;
-  Object.assign($('#detailPhoto'),{src:'assets/'+photo+'.webp',alt});
+  Object.assign($('#detailPhoto'),{src:'./'+photo+'.webp',alt});
   detail.showModal();
 };
 $('.close').onclick=()=>detail.close();
